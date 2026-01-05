@@ -1,0 +1,620 @@
+/* =========================
+   GOOGLE FONTS
+========================= */
+@import url('https://fonts.googleapis.com/css2?family=DM+Serif+Text:ital@0;1&family=Limelight&display=swap');
+/* =========================
+   RESET & BASIS
+========================= */
+* {
+  box-sizing: border-box;
+  margin: 0;
+  padding: 0;
+}
+
+html {
+  scroll-behavior: smooth;
+}
+
+body {
+  font-family: 'DM Serif Text', serif;
+  background-color: #2B2B11;
+  color: #2a1a14;
+  line-height: 1.8;
+}
+
+/* =========================
+   HERO
+========================= */
+.hero {
+  background-color: #f0e6d2;
+  padding: 90px 20px;
+  text-align: center;
+}
+
+.hero h1 {
+  font-family: 'Radley', serif;
+  font-size: clamp(3rem, 5vw, 4.5rem);
+  margin-bottom: 10px;
+}
+
+.hero h2 {
+   font-family: 'DM Serif Text', serif;
+  font-size: 1.8rem;
+  letter-spacing: 1px;
+}
+
+/* =========================
+   HEADER + WEEK MENU
+========================= */
+
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  background: rgba(240, 230, 210, 0.95);
+  backdrop-filter: blur(4px);
+  padding: 12px 20px;
+
+  /* nodig voor hide-animatie */
+  transition: transform 0.4s ease;
+}
+
+/* header verbergen bij scroll */
+.site-header.hide {
+  transform: translateY(-100%);
+}
+
+/* navigatie container */
+.week-nav {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: center;
+  gap: 10px;
+}
+
+/* week knoppen */
+.site-header .week-nav a {
+  font-family: "Limelight", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+  text-transform: uppercase;
+
+  padding: 8px 10px;
+  background-color: #301907;
+  color: #ffe0b7;
+
+  border-radius: 6px;
+  text-decoration: none;
+
+  position: relative;
+  overflow: hidden;
+  z-index: 1;
+
+  transition:
+    transform 0.18s ease,
+    background-color 0.25s ease,
+    box-shadow 0.25s ease;
+}
+
+/* zachte hover */
+.site-header .week-nav a:hover {
+  background-color: #673000;
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+
+/* druk-effect bij klik */
+.site-header .week-nav a:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.35);
+}
+
+/* =========================
+   VINTAGE RUIS EFFECT
+========================= */
+
+.site-header .week-nav a::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background-image:
+    repeating-linear-gradient(
+      0deg,
+      rgba(255,255,255,0.08),
+      rgba(255,255,255,0.08) 1px,
+      transparent 1px,
+      transparent 2px
+    ),
+    repeating-linear-gradient(
+      90deg,
+      rgba(0,0,0,0.08),
+      rgba(0,0,0,0.08) 1px,
+      transparent 1px,
+      transparent 2px
+    );
+  opacity: 0.35;
+  pointer-events: none;
+  z-index: 2;
+}
+
+/* =========================
+   RUIMTE VOOR FIXED HEADER
+========================= */
+
+body {
+  padding-top: 90px;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+
+@media (max-width: 768px) {
+  .site-header {
+    padding: 10px;
+  }
+
+  .site-header .week-nav a {
+    font-size: 0.8rem;
+    padding: 8px 10px;
+  }
+}
+/* =========================
+   WEEK SECTIES (FULL WIDTH)
+========================= */
+.week {
+  width: 100%;
+  padding: 90px 8vw;
+  }
+  /* =========================
+   BASIS TEKSTKLEUREN
+========================= */
+
+.week {
+  --text-color: #F2ECD9;   
+  --title-color: #2B2B11;   
+  color: var(--text-color);
+  background-color: #7E713D;
+}
+
+.week-title,
+.week-subtitle {
+  color: var(--title-color);
+
+}
+
+
+
+
+/* =========================
+   CONTAINER
+========================= */
+.week-container {
+  max-width: 1200px;
+  margin: 0 auto;
+}
+
+/* =========================
+   TITELS
+========================= */
+.week-title {
+  font-family: 'DM Serif Text', serif;
+  font-size: 3rem;
+  margin-bottom: 10px;
+}
+
+.week-subtitle {
+  font-family: "Limelight", sans-serif;
+  font-size: 1.6rem;
+  margin-bottom: 40px;
+  letter-spacing: 1px;
+}
+.week-title,
+.week-subtitle,
+.week h1,
+.week h2,
+.week h3,
+.week h4 {
+  color: var(--title-color, inherit);
+}
+
+/* =========================
+   TEKST
+========================= */
+p, li {
+  font-size: 1.05rem;
+  max-width: 65ch;
+}
+
+ul {
+  padding-left: 20px;
+}
+
+/* =========================
+   GRID LAYOUT
+========================= */
+.week-story-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 60px;
+}
+
+/* =========================
+   CARDS
+========================= */
+.week-card {
+  background: rgba(255,255,255,0.75);
+  padding: 30px;
+  border-radius: 8px;
+}
+
+.week-card h4 {
+  font-family: 'Fugaz One', cursive;
+  margin-bottom: 10px;
+}
+
+/* =========================
+   SCREENS / AFBEELDINGEN
+========================= */
+
+.screen-images,
+.week-card-inner {
+  display: flex;
+  gap: 12px;
+  flex-wrap: wrap;
+}
+
+/* afbeeldingen in screen-galerijen */
+.screen-images img {
+  width: 180px;
+  max-width: 100%;
+  max-height: 260px;
+  height: auto;
+  object-fit: contain;
+  cursor: zoom-in;
+  pointer-events: auto;
+}
+
+/* algemene afbeeldingen in weken (fallback) */
+.week img {
+  max-width: 100%;
+  height: auto;
+}
+
+
+/* =========================
+   FOOTER
+========================= */
+.site-footer {
+  background-color: #2B2B11;
+  color: #f0e6d2;
+  padding: 40px 20px;
+  text-align: center;
+}
+
+/* =========================
+   RESPONSIVE
+========================= */
+@media (max-width: 768px) {
+  .week {
+    padding: 70px 20px;
+  }
+
+  .week-story-grid {
+    grid-template-columns: 1fr;
+  }
+
+  .week-title {
+    font-size: 2.4rem;
+  }
+}
+.lightbox {
+  position: fixed;
+  inset: 0;
+  background: rgba(0,0,0,0.8);
+  display: flex;
+  justify-content: center;
+  align-items: center;
+   z-index: 5000;
+}
+
+.lightbox img {
+  max-width: 90%;
+  max-height: 90%;
+  border-radius: 10px;
+}
+
+/* =========================
+   HERO MET AFBEELDING
+========================= */
+.hero-image {
+  background-image: url("public/afbeelding\ voledig\ scherm.png"); /* <-- jouw afbeelding */
+  background-size: cover;
+  background-position: center top 62%;
+  min-height: 70vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  position: relative;
+}
+
+.hero-image::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: rgba(0,0,0,0.4); /* donkere overlay */
+}
+
+.hero-content {
+  position: relative;
+  z-index: 2;
+  color: #fff;
+  text-align: center;
+}
+
+.hero-content h1,
+.hero-content h2 {
+  color: #fff;
+}
+/* =========================
+   STICKY HEADER MET WEEKEN
+========================= */
+.site-header {
+  position: sticky;
+  top: 0;
+  z-index: 1000;
+  background: #2B2B11;
+  padding: 30px 16px;
+}
+
+.week-nav {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  justify-content: center;
+}
+
+.week-nav a {
+  font-family: 'Fugaz One', cursive;
+  background: #f0e6d2;
+  color: #2a1a14;
+  text-decoration: none;
+  padding: 30px 54px;
+  border-radius: 4px;
+  font-size: 0.9rem;
+  transition: background 0.2s ease;
+}
+
+.week-nav a:hover {
+  background: #e37827;
+  color: #fff;
+}
+.site-header {
+  position: fixed;
+  top: 0;
+  left: 0;
+  width: 100%;
+  z-index: 1000;
+  transition: transform 0.4s ease;
+}
+
+/* Header verbergen */
+.site-header.hide {
+  transform: translateY(-100%);
+}
+/* =========================
+   VINTAGE FADE VOOR WEEKKNOPPEN
+========================= */
+
+.week-menu li {
+  opacity: 0;
+  transform: translateY(12px);
+  animation: weekButtonFade 1.2s ease-out forwards;
+}
+
+/* kleine vertraging per knop */
+.week-menu li:nth-child(1)  { animation-delay: 0.1s; }
+.week-menu li:nth-child(2)  { animation-delay: 0.2s; }
+.week-menu li:nth-child(3)  { animation-delay: 0.3s; }
+.week-menu li:nth-child(4)  { animation-delay: 0.4s; }
+.week-menu li:nth-child(5)  { animation-delay: 0.5s; }
+.week-menu li:nth-child(6)  { animation-delay: 0.6s; }
+.week-menu li:nth-child(7)  { animation-delay: 0.7s; }
+.week-menu li:nth-child(8)  { animation-delay: 0.8s; }
+.week-menu li:nth-child(9)  { animation-delay: 0.9s; }
+.week-menu li:nth-child(10) { animation-delay: 1s; }
+
+@keyframes weekButtonFade {
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+/* =========================
+   FIX: GEEN KADERS MEER
+========================= */
+
+.week-card {
+  background: transparent;
+  border: none;
+  box-shadow: none;
+  padding: 0;
+}
+/* =========================
+   FIX: OOK DONKERE WEKEN GEEN KADERS
+========================= */
+
+#week2 .week-card,
+#week5 .week-card {
+  background: transparent !important;
+  padding: 0 !important;
+}
+/* =========================
+   MODULAIRE WEEK BLOKKEN
+========================= */
+
+.week-block {
+  margin-bottom: 60px;
+  padding-left: 24px;
+  border-left: 3px solid rgba(255,255,255,0.25);
+}
+
+.week-block h4 {
+  font-family: "Limelight", sans-serif;
+  font-size: 1.1rem;
+  letter-spacing: 1px;
+  margin-bottom: 10px;
+  text-transform: uppercase;
+}
+
+.week-block p {
+  margin-bottom: 12px;
+}
+
+/* =========================
+   ACTIVE WEEK HIGHLIGHT
+========================= */
+
+.week-nav a.active {
+  background-color: #673000;
+  color: #fff;
+  box-shadow: 0 4px 12px rgba(0,0,0,0.35);
+}
+/* =========================
+   LEESBAARHEID TEKST
+========================= */
+
+.week p,
+.week li {
+  font-size: 1.08rem;
+  line-height: 1.9;
+  max-width: 60ch;
+  margin-bottom: 1.2em;
+}
+
+.week p:first-of-type {
+  font-size: 1.15rem;
+  font-weight: 500;
+}
+.week p,
+.week li {
+  max-width: 55ch;   /* iets smaller = prettiger lezen */
+}
+.week-block h4 {
+  margin-top: 40px;
+  margin-bottom: 16px;
+  font-size: 1.15rem;
+  letter-spacing: 1.5px;
+}
+.screens-two-columns {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 60px;
+  margin-bottom: 80px;
+}
+
+.screens-single {
+  max-width: 100%;
+}
+
+@media (max-width: 900px) {
+  .screens-two-columns {
+    grid-template-columns: 1fr;
+  }
+}
+.week-activities-box {
+  background-color: rgba(240, 230, 210, 0.12); /* zachte contrastkleur */
+  padding: 28px 32px;
+  border-radius: 10px;
+  border-left: 4px solid #2B2B11;
+}
+.back-to-top {
+  display: inline-block;
+  margin-top: 40px;
+  padding: 10px 18px;
+
+  background-color: #301907;   /* ← HOOFDKLEUR */
+  color: #ffe0b7;              /* ← TEKSTKLEUR */
+
+  text-decoration: none;
+  border-radius: 6px;
+
+  font-family: "Limelight", sans-serif;
+  font-size: 0.9rem;
+  letter-spacing: 0.5px;
+
+  transition: 
+    background-color 0.25s ease,
+    transform 0.2s ease,
+    box-shadow 0.25s ease;
+}
+.back-to-top:hover {
+  background-color: #673000;   /* ← hover kleur */
+  transform: translateY(-2px);
+  box-shadow: 0 4px 10px rgba(0,0,0,0.25);
+}
+.back-to-top:active {
+  transform: translateY(1px) scale(0.97);
+  box-shadow: inset 0 2px 4px rgba(0,0,0,0.35);
+}
+.btn-figma {
+  display: inline-block;
+  background-color: #673000; /* opvallend blauw */
+  color: rgb(243, 231, 199);
+  padding: 10px 20px;
+  border-radius: 8px;
+  font-weight: bold;
+  text-decoration: none;
+  transition: background 0.3s;
+}
+
+.btn-figma:hover {
+  background-color: #e37827; /* donkerder blauw bij hover */
+}
+
+/* Alleen de kleur van de link in de footer veranderen */
+.site-footer a {
+  color: #e37827; /* vervang dit door de kleur die je wilt */
+  text-decoration: none; /* optioneel: verwijdert de standaard onderstreping */
+}
+
+.site-footer a:hover {
+  color: #7E713D; /* optioneel: donkerdere tint bij hover */
+}
+#top .pdf-download-column {
+  position: fixed;       /* rechtsonder vastzetten */
+  bottom: 20px;
+  right: 20px;
+  width: 220px;
+  background-color: #f9ecdc;
+  padding: 15px;
+  border-radius: 10px;
+  box-shadow: 0 4px 8px rgba(0,0,0,0.2);
+  text-align: center;
+  font-family: 'Tinos', serif;
+  z-index: 1000;
+}
+
+#top .pdf-download-column p {
+  margin-bottom: 10px;
+  font-weight: bold;
+  color: #333;
+}
+
+#top .pdf-download-column .btn-download {
+  display: inline-block;
+  padding: 8px 15px;
+  background-color: #2B2B11;
+  color: #fff;
+  text-decoration: none;
+  border-radius: 5px;
+  font-weight: bold;
+  transition: background-color 0.3s ease;
+}
+
+#top .pdf-download-column .btn-download:hover {
+  background-color: #673000;
+}
